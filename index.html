@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Calculus Appreciation</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+}
+
+/* NAV */
+nav {
+    background: #1e3a8a;
+    padding: 10px;
+    position: sticky;
+    top: 0;
+}
+
+.menu-toggle {
+    display: none;
+    color: white;
+    cursor: pointer;
+}
+
+.nav-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: white;
+    margin: 5px 10px;
+    text-decoration: none;
+}
+
+/* HEADER */
+header {
+    background: #1e3a8a;
+    color: white;
+    text-align: center;
+    padding: 40px;
+}
+
+/* SECTIONS */
+section {
+    max-width: 900px;
+    margin: auto;
+    padding: 30px 15px;
+}
+
+/* BOX */
+.box {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+
+    opacity: 0;
+    transform: translateY(30px);
+    transition: 0.6s;
+}
+
+.box.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+h2 {
+    color: #1e3a8a;
+}
+
+/* GRID */
+.graph-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.graph-card {
+    background: #f9fafb;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.graph-placeholder {
+    height: 360px;
+    border: 2px dashed #1e3a8a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    overflow: hidden; /* Prevents image bleed if it scales weirdly */
+  }
+
+  .graph-placeholder img {
+    width: 100%;
+    height: 100%;
+    /* 'contain' keeps the whole image visible without cropping */
+    /* 'cover' fills the box completely but might crop the edges */
+    object-fit: contain; 
+  }
+
+/* LIGHTBOX */
+.lightbox {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    justify-content: center;
+    align-items: center;
+}
+
+.lightbox img {
+    max-width: 90%;
+    max-height: 90%;
+}
+
+/* PLAYLIST BUTTON */
+.playlist-btn {
+    display: inline-block;
+    background: #1e3a8a;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    margin-top: 10px;
+}
+
+.playlist-btn:hover {
+    background: #374bb5;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    .menu-toggle { display: block; }
+    .nav-links { display: none; flex-direction: column; }
+    .nav-links.active { display: flex; }
+}
+
+@media (min-width: 768px) {
+    .graph-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+    <span class="menu-toggle" onclick="toggleMenu()">☰ Menu</span>
+    <div class="nav-links" id="navLinks">
+        <a href="#intro">Home</a>
+        <a href="#functions">Functions</a>
+        <a href="#concepts">Concepts</a>
+        <a href="#formulas">Formulas</a>
+        <a href="#credits">Credits</a>
+    </div>
+</nav>
+
+<header>
+    <h1>Calculus Appreciation</h1>
+</header>
+
+<!-- INTRO -->
+<section id="intro">
+    <div class="box">
+        <h2>What is Calculus?</h2>
+        
+        <p style="font-style: italic; border-left: 3px solid #1e3a8a; padding-left: 15px; margin-bottom: 20px;">
+            For centuries, mathematicians were hit with a frustrating wall: they could tell you where a planet was today and where it would be a month from now, but they couldn't tell you exactly how fast it was moving at a single, frozen moment in time. They could calculate the area of a perfect square or a circle, but if a shape had a wild, unpredictable curve, they were essentially guessing.
+        </p>
+
+        <p>
+            Mathematics was static—it was a series of snapshots in a world that refused to stop moving. <strong>Then came Calculus.</strong>
+        </p>
+
+        <p>
+            Often called "the language of the universe," Calculus was the breakthrough that finally allowed us to put motion into a mathematical equation. It is the art of breaking the world down into "infinitely small" slices to understand how things change, grow, and shrink. Whether it’s a rocket breaking the sound barrier, the way a virus spreads through a city, or the specific curve of a bridge holding up thousands of cars, Calculus is the invisible engine under the hood.
+        </p>
+
+        <p>
+            It isn't just a collection of scary-looking symbols; it’s a way of seeing the world not as a series of still photos, but as a <strong>continuous, flowing movie</strong>. It bridges the gap between "almost zero" and "forever," giving us the tools to measure the impossible.
+        </p>
+    </div>
+</section>
+
+<!-- FUNCTIONS -->
+<section id="functions">
+    <div class="box">
+        <h2>Functions & Graphs</h2>
+        <p>Mathematically, a Function f(x) is a binary relation between two sets that associates every element of the first set (input) to exactly one element of the second set (output). It establishes the "landscape" where all calculus takes place. Without a defined function, there is nothing to measure or change.</p>
+    </div>
+
+    <!-- GRAPH SECTION -->
+    <div class="box">
+        <h2>Example Graphs</h2>
+
+        <div class="graph-grid">
+
+            <!-- COPY THIS BLOCK TO ADD MORE -->
+            <div class="graph-card">
+                <h3>Linear Graph</h3>
+                <div class="graph-placeholder" onclick="openLightbox(this)">
+   			 <img src="Linear.jpg" style="width:100%; border-radius:8px;">
+		</div>
+            </div>
+
+            <div class="graph-card">
+                <h3>Constant Graph</h3>
+                <div class="graph-placeholder" onclick="openLightbox(this)">
+   			 <img src="Constant.jpg" style="width:100%; border-radius:8px;">
+		</div>
+            </div>
+
+            <div class="graph-card">
+                <h3>Exponential Graph</h3>
+                <div class="graph-placeholder" onclick="openLightbox(this)">
+   			 <img src="Exponential.png" style="width:100%; border-radius:8px;">
+		</div>
+            </div>
+
+            <div class="graph-card">
+                <h3>Polynomial Graph</h3>
+                <div class="graph-placeholder" onclick="openLightbox(this)">
+   			 <img src="Polinomial.jpg" style="width:100%; border-radius:8px;">
+		</div>
+            </div>
+
+            <div class="graph-card">
+                <h3>Rational Graph</h3>
+                <div class="graph-placeholder" onclick="openLightbox(this)">
+   			 <img src="Rational.jpg" style="width:100%; border-radius:8px;">
+		</div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- CONCEPTS -->
+<section id="concepts">
+
+    <div class="box">
+        <h2>Limits</h2>
+        <p>The Limit is the rigorous foundation upon which all of calculus is built. It describes the behavior of a function as the input approaches a specific value. (like dividing by zero).</p>
+    </div>
+
+
+    <div class="box">
+        <h2>Derivatives</h2>
+        <p>The Derivative is the measurement of the "instantaneous" rate of change of a function with respect to one of its variables. Geometrically, it is the slope of the tangent line to the graph of the function at a specific point.</p>
+    </div>
+
+    <div class="box">
+        <h2>Integrals</h2>
+        <p>The Integral represents the accumulation of quantities, such as areas under a curve or total distance traveled. While the derivative breaks a function down into tiny, instantaneous pieces, the integral glues those pieces back together.</p>
+    </div>
+
+</section>
+
+<!-- FORMULA SHEET -->
+<section id="formulas">
+    <div class="box">
+        <h2>Formula Sheet</h2>
+
+        <div class="graph-grid">
+
+            <div class="graph-card">
+                <h3>Limits</h3>
+                <div class="graph-placeholder" onclick="openLightbox(this)">
+   			 <img src="Limits.jpg" style="width:100%; border-radius:8px;">
+		</div>
+
+            <div class="graph-card">
+                <h3>Derivatives</h3>
+                <div class="graph-placeholder" onclick="openLightbox(this)">
+   			 <img src="Differentiation.png" style="width:100%; border-radius:8px;">
+		</div>
+
+            <div class="graph-card">
+                <h3>Integrals</h3>
+                <div class="graph-placeholder" onclick="openLightbox(this)">
+   			 <img src="Integration.png" style="width:100%; border-radius:8px;">
+		</div>
+
+        </div>
+    </div>
+</section>
+
+<!-- DEEP DIVE -->
+<section id="deepdive">
+    <div class="box">
+        <h2>Deep Dive Learning 🎥</h2>
+        <p>
+            Want to go deeper into calculus? Watch this full playlist from My Organic Chemistry Teacher:
+        </p>
+
+        <a class="playlist-btn" href="https://youtube.com/playlist?list=PL0o_zxa4K1BWYThyV4T2Allw6zY0jEumv&si=Gx7SClLPsRWnMzIZ" target="_blank">
+            Watch Playlist
+        </a>
+    </div>
+</section>
+
+<!-- CREDITS -->
+<section id="credits">
+    <div class="box">
+        <h2>Credits</h2>
+        <ul style="list-style: none; padding: 0;">
+            <li><a href="https://www.khanacademy.org/math/calculus-1" target="_blank">Khan Academy</a></li>
+            <li><a href="https://byjus.com/maths" target="_blank">BYJU'S Maths</a></li>
+            <li><a href="https://www.teachoo.com/9725/1564/Limits-Formula-Sheet/category/Limits---Limit-exists/#google_vignette" target="_blank">Teachoo - Limits Formula Sheet</a></li>
+        </ul>
+    </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img">
+</div>
+
+<script>
+function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("active");
+}
+
+/* scroll animation */
+const boxes = document.querySelectorAll('.box');
+window.addEventListener('scroll', () => {
+    const trigger = window.innerHeight * 0.85;
+    boxes.forEach(box => {
+        if (box.getBoundingClientRect().top < trigger) {
+            box.classList.add('show');
+        }
+    });
+});
+
+/* LIGHTBOX */
+function openLightbox(el) {
+    const img = el.querySelector("img");
+    if (!img) return;
+    document.getElementById("lightbox-img").src = img.src;
+    document.getElementById("lightbox").style.display = "flex";
+}
+
+function closeLightbox() {
+    document.getElementById("lightbox").style.display = "none";
+}
+</script>
+
+</body>
+</html>
